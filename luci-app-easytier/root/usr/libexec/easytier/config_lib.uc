@@ -1,7 +1,7 @@
 'use strict';
 
 import { cursor } from 'uci';
-import { open, unlink, mkstemp, mkdir, access } from 'fs';
+import { open, unlink, mkstemp, mkdir } from 'fs';
 import {
 	toml_quote,
 	toml_array,
@@ -446,6 +446,14 @@ export function render_config() {
 	return join('\n', lines) + '\n';
 }
 
+function error_text(e) {
+	if (e == null)
+		return '';
+	if (type(e) == 'object' && e.message != null)
+		return '' + e.message;
+	return '' + e;
+}
+
 export function validate_config() {
 	let toml;
 
@@ -453,7 +461,7 @@ export function validate_config() {
 		toml = render_config();
 	}
 	catch (e) {
-		return { ok: false, message: '' + (e?.message ?? e) };
+		return { ok: false, message: error_text(e) };
 	}
 
 	mkdir('/var/run/easytier', 0700);
@@ -620,7 +628,7 @@ export function migrate_legacy_config() {
 
 	let old = all[old_sid];
 
-	if (access('/etc/config/easytier') == true && access('/etc/config/easytier.old') != true)
+	if (system('[ -f /etc/config/easytier ] && [ ! -f /etc/config/easytier.old ]') == 0)
 		system('cp -f /etc/config/easytier /etc/config/easytier.old >/dev/null 2>&1');
 
 	uci.set('easytier', 'main', 'easytier');

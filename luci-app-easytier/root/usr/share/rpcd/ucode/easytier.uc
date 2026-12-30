@@ -1,7 +1,7 @@
 #!/usr/bin/env ucode
 'use strict';
 
-import { access, popen, readfile } from 'fs';
+import { popen, readfile } from 'fs';
 import { validate_config } from '/usr/libexec/easytier/config_lib.uc';
 import { shell_quote } from '/usr/libexec/easytier/common.uc';
 
@@ -36,16 +36,14 @@ const methods = {};
 
 methods.version = {
 	call: function() {
-		if (access(CORE_BIN) != true)
-			return { available: false, version: '' };
-
 		let result = run_command(CORE_BIN + ' --version');
 		let output = trim(result.output);
 		let version = replace(output, /^easytier-core[ \t]+/, '');
+		let available = result.code == 0 && version != '';
 
 		return {
-			available: result.code == 0 && version != '',
-			version: result.code == 0 ? version : ''
+			available: available,
+			version: available ? version : ''
 		};
 	}
 };
@@ -53,7 +51,8 @@ methods.version = {
 methods.cli = {
 	args: { command: '' },
 	call: function(request) {
-		let command = request?.args?.command ?? '';
+		let args = request != null ? request.args : null;
+		let command = args != null && args.command != null ? '' + args.command : '';
 
 		if (command != 'node' && command != 'peer' && command != 'route' &&
 		    command != 'peer-center' && command != 'vpn-portal' && command != 'proxy')

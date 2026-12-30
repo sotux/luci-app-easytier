@@ -216,8 +216,10 @@ return view.extend({
 		const privateKey = value('advanced', 'local_private_key', _('Local Private Key'), _('Base64 X25519 private key used in secure mode.'), '');
 		privateKey.password = true;
 		privateKey.depends('secure_mode', '1');
+		privateKey.retain = true;
 		const publicKey = value('advanced', 'local_public_key', _('Local Public Key'), _('Base64 X25519 public key used in secure mode.'), '');
 		publicKey.depends('secure_mode', '1');
+		publicKey.retain = true;
 		value('advanced', 'credential', _('Credential'), _('Base64 credential private key for joining a network without a network secret.'), '').password = true;
 		value('advanced', 'credential_file', _('Credential File'), _('Path used to persist the generated credential.'), '/etc/easytier/credential.toml');
 		flag('advanced', 'disable_encryption', _('Disable Encryption'), _('Disable encryption for peer traffic. All peers must use the same setting.'));
@@ -319,15 +321,18 @@ return view.extend({
 		etForward.value('lanfwet', _('Allow traffic from LAN to EasyTier virtual network'));
 		etForward.value('wanfwet', _('Allow traffic from WAN to EasyTier virtual network (security risk)'));
 		etForward.optional = true;
+		etForward.retain = true;
 		etForward.depends('auto_config_firewall', '1');
 		flag('advanced', 'check', _('Connectivity Check'), _('Periodically check remote IPv4 addresses and restart EasyTier core when all checks fail.'));
 		const checkIps = dynamic('advanced', 'checkip', _('Check IPs'), _('IPv4 addresses used for connectivity checks. At least one must be reachable to avoid a restart.'), '10.126.126.1');
 		checkIps.validate = function(section_id, v) { return validCheckIp(v); };
+		checkIps.retain = true;
 		checkIps.depends('check', '1');
 		const checkTime = list('advanced', 'checktime', _('Interval Time (minutes)'), _('How often the configured IPv4 addresses are checked.'));
 		for (let i = 1; i <= 60; i++)
 			checkTime.value(String(i), String(i));
 		checkTime.default = '2';
+		checkTime.retain = true;
 		checkTime.depends('check', '1');
 
 		heading('advanced', 'management', _('Management and Logging'));

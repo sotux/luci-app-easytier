@@ -36,6 +36,14 @@ const uci = cursor();
 let changed_network = false;
 let changed_firewall = false;
 
+function error_text(e) {
+	if (e == null)
+		return '';
+	if (type(e) == 'object' && e.message != null)
+		return '' + e.message;
+	return '' + e;
+}
+
 function syslog(message) {
 	system('logger -t easytier ' + shell_quote(message) + ' >/dev/null 2>&1');
 }
@@ -227,7 +235,7 @@ function desired_listener_rules(sec) {
 		listeners = parse_listeners(sec_list(sec, 'listeners'));
 	}
 	catch (e) {
-		syslog('failed to parse listeners for firewall: ' + '' + (e?.message ?? e));
+		syslog('failed to parse listeners for firewall: ' + error_text(e));
 		return null;
 	}
 
@@ -513,7 +521,7 @@ try {
 	ok = main(action);
 }
 catch (e) {
-	syslog('firewall helper error: ' + '' + (e?.message ?? e));
+	syslog('firewall helper error: ' + error_text(e));
 	ok = false;
 }
 

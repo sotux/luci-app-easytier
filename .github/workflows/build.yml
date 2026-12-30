@@ -69,20 +69,6 @@ jobs:
             dl
           key: sdk-${{ matrix.arch }}-${{ matrix.sdk }}
 
-      - name: Create i18n uci-defaults file
-        run: |
-          mkdir -p luci-app-easytier/root/etc/uci-defaults
-          cat > luci-app-easytier/root/etc/uci-defaults/luci-i18n-easytier-zh-cn << 'EOF'
-          #!/bin/sh
-          uci -q batch << EOI
-          set luci.languages.zh_cn='简体中文 (Simplified Chinese)'
-          commit luci
-          EOI
-          rm -f /tmp/luci-indexcache /tmp/luci-modulecache/*
-          exit 0
-          EOF
-          chmod +x luci-app-easytier/root/etc/uci-defaults/luci-i18n-easytier-zh-cn
-
       - name: Building packages
         uses: openwrt/gh-action-sdk@main
         env:
@@ -126,9 +112,6 @@ jobs:
           1. Install one core package: \`easytier\` or \`easytier-noweb\`. / 先安装一个核心包：\`easytier\` 或 \`easytier-noweb\`。
           2. Install \`luci-app-easytier\`. / 再安装 \`luci-app-easytier\`。
           3. Install \`luci-i18n-easytier-zh-cn\` if you need Simplified Chinese. / 如需中文界面，再安装 \`luci-i18n-easytier-zh-cn\`。
-
-          If you need the EasyTier binaries in a custom directory, install \`luci-app-easytier\` only, place the official \`easytier-core\` and \`easytier-cli\` files there, and point the \`easytierbin\` UCI option to \`easytier-core\`.
-          如果需要把 EasyTier 程序安装到自定义目录，只安装 \`luci-app-easytier\`，把官方的 \`easytier-core\` 与 \`easytier-cli\` 放到该目录，并通过 UCI 项 \`easytierbin\` 指向 \`easytier-core\`。
 
           ## IPK installation / IPK 安装方法
 
@@ -194,12 +177,11 @@ jobs:
 
           https://github.com/EasyTier/EasyTier/releases
 
-          Put \`easytier-core\` and \`easytier-cli\` into \`/usr/bin\` (or another directory), then point the \`easytierbin\` UCI option to \`easytier-core\` and restart the service:
-          将 \`easytier-core\` 与 \`easytier-cli\` 解压到 \`/usr/bin\`（或其他目录），然后用 UCI 项 \`easytierbin\` 指向 \`easytier-core\`，再重启服务：
+          Put \`easytier-core\` and \`easytier-cli\` into \`/usr/bin\`, then restart the service:
+          将 \`easytier-core\` 与 \`easytier-cli\` 放入 \`/usr/bin\`，然后重启服务：
 
           \`\`\`sh
-          uci set easytier.@easytier[0].easytierbin='/usr/bin/easytier-core'
-          uci commit easytier
+          chmod +x /usr/bin/easytier-core /usr/bin/easytier-cli
           /etc/init.d/easytier restart
           \`\`\`
 
@@ -215,8 +197,8 @@ jobs:
           - Wrong architecture or package format: download the zip that matches your device architecture and firmware version. / 架构或包格式错误：请下载与设备架构和固件版本匹配的压缩包。
           - Missing TUN support: install or enable \`kmod-tun\`. / 缺少 TUN 支持：安装或启用 \`kmod-tun\`。
           - LuCI menu not visible: refresh the browser, clear LuCI cache, or run \`rm -f /tmp/luci-indexcache /tmp/luci-modulecache/*\` and re-login. / LuCI 菜单不显示：刷新浏览器、清理 LuCI 缓存，或执行 \`rm -f /tmp/luci-indexcache /tmp/luci-modulecache/*\` 后重新登录。
-          - Not enough storage: install only \`luci-app-easytier\` and keep the EasyTier binaries in a larger directory (such as mounted USB storage) by setting the \`easytierbin\` UCI option. / 存储空间不足：只安装 \`luci-app-easytier\`，并把 EasyTier 程序放在容量更大的目录（例如挂载的 USB 存储），通过 UCI 项 \`easytierbin\` 指向它。
-          - Service does not start: verify the program path, executable permission, and configuration; then restart with \`/etc/init.d/easytier restart\`. / 服务无法启动：检查程序路径、可执行权限和配置，然后执行 \`/etc/init.d/easytier restart\`。
+          - Not enough storage: ensure enough space for \`luci-app-easytier\` and the EasyTier binaries under \`/usr/bin\`. / 存储空间不足：请确保 \`luci-app-easytier\` 与 \`/usr/bin\` 下的 EasyTier 程序有足够空间。
+          - Service does not start: verify \`/usr/bin/easytier-core\`, \`/usr/bin/easytier-cli\`, executable permissions, and configuration; then restart with \`/etc/init.d/easytier restart\`. / 服务无法启动：检查 \`/usr/bin/easytier-core\`、\`/usr/bin/easytier-cli\`、可执行权限和配置，然后执行 \`/etc/init.d/easytier restart\`。
 
           EOF
 

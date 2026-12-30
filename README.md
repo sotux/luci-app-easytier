@@ -3,78 +3,65 @@
 [English](README_EN.md) | 简体中文
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![OpenWrt](https://img.shields.io/badge/OpenWrt-18.06--26.x-orange.svg)](https://openwrt.org)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/EasyTier/luci-app-easytier)
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-22.03%2B-orange.svg)](https://openwrt.org)
 
-OpenWrt LuCI界面，用于管理 [EasyTier](https://github.com/EasyTier/EasyTier) - 一个简单、安全、去中心化的内网穿透VPN组网方案。
+OpenWrt LuCI 界面，用于管理 [EasyTier](https://github.com/EasyTier/EasyTier) **2.7.2**，一个简单、安全、去中心化的内网穿透 VPN 组网方案。
 
-## UI 预览
+本版本使用现代 LuCI JavaScript 框架重写，不再依赖 Lua1/CBI、HTM 模板或 `luci-compat`。
 
-<img width="1584" height="2523" alt="image" src="https://github.com/user-attachments/assets/afa1d31b-cb97-4502-a5ac-2ada8c09f78d" />
+## ✨ 功能
 
-<img width="1386" height="1758" alt="image" src="https://github.com/user-attachments/assets/c65bf3fe-5c8b-42c3-8093-96c076350846" />
-
-## ✨ 特性
-
-- 🎨 现代化UI设计，支持亮色/暗色主题自动切换
-- 📱 完美适配移动端和桌面端
-- 🌍 完整的中文/英文国际化支持
--  实时显示性能占用和版本信息
--  灵活的配置管理和备份恢复
+- **状态**：显示 EasyTier 是否运行及版本；下方按 `Node`、`Peers`、`Routes`、`Peer Center`、`VPN Portal`、`Proxy` 六个标签页按需调用 `easytier-cli`，原样显示命令输出列，不预取、不翻译表头。
+- **配置**：仅保留“常规”和“高级”两个标签页，覆盖 EasyTier 2.7.2 主要 `easytier-core` 选项，不提供启动方式切换。
+- **OpenWrt 集成**：保留“自动防火墙”“访问控制”“连通性检查”，服务端自动同步防火墙区域、监听器放行规则、访问控制转发规则和连通性 watchdog。
+- **日志**：服务及辅助脚本日志写入 OpenWrt 系统日志，页面直接使用 LuCI 通用 `LogreadBox` 组件（OpenWrt 23.05+）。
+- **多语言**：英文为默认文案，提供简体中文翻译。
+- **配置校验**：保存并应用前生成 TOML 并执行 `easytier-core --check-config`，校验失败不会应用配置或停止当前运行实例。
 
 ## 📋 兼容性
 
-### OpenWrt版本
-- ✅ OpenWrt 18.06 / 18.08
-- ✅ OpenWrt 19.x ~ 26.x
-- ✅ 支持 IPK (22.03.x) 和 APK (SNAPSHOT) 包格式
+- OpenWrt 22.03.7、23.05、24.10、25.12 及 SNAPSHOT
+- 日志页需要 OpenWrt 23.05 及以上版本提供的 LuCI 通用日志组件
+- 支持 IPK 与 APK 安装包
+- 架构取决于 EasyTier 核心包：ARM、MIPS、x86 等
 
-### 架构支持
-- ARM: aarch64, armv7, arm
-- MIPS: mips, mipsel
-- x86: x86_64
+## 📦 依赖
 
-## 🚀 快速开始
+- `kmod-tun`：TUN/TAP 内核模块
+- `luci-base`：LuCI JavaScript 框架与 `ucode` 运行时
+- EasyTier 2.7.2 核心程序：`/usr/bin/easytier-core` 与 `/usr/bin/easytier-cli`
 
-### 方式一：使用预编译包
-
-1. 从 [Releases](https://github.com/EasyTier/luci-app-easytier/releases) 下载对应架构的安装包
-2. 上传到OpenWrt的 `/tmp` 目录
-3. 安装：
+安装前请确保 TUN 模块可用，并已安装 EasyTier 核心程序：
 
 ```bash
-# IPK包 (OpenWrt 22.03.x)
+opkg update
+opkg install kmod-tun
+```
+
+## 🚀 安装
+
+### 预编译包
+
+从 [Releases](https://github.com/EasyTier/luci-app-easytier/releases) 下载对应架构的安装包，上传到路由器 `/tmp`：
+
+```bash
+# IPK（OpenWrt 22.03 / 23.05 / 24.10）
 opkg install /tmp/luci-app-easytier_*.ipk
 
-# APK包 (OpenWrt SNAPSHOT)
+# APK（OpenWrt 25.12 / SNAPSHOT）
 apk add --allow-untrusted /tmp/luci-app-easytier_*.apk
 ```
 
-4. 刷新浏览器或重新登录LuCI界面
-5. 确认 `easytier-core` 与 `easytier-cli` 已存在于 `/usr/bin`（由核心包提供，也可手动放置）
+安装后刷新浏览器或重新登录 LuCI。
 
-### 方式二：GitHub Actions自动编译
-
-1. Fork本项目
-2. 修改 `.github/workflows/build.yml` 中的架构列表（可选）
-3. 进入 Actions 页面，手动触发 `Build-OpenWrt-EasyTier` 工作流
-4. 填写版本号（如 `v1.0.0`）和发布说明
-5. 等待编译完成，在 Releases 中下载
-
-<img width="2727" height="866" alt="image" src="https://github.com/user-attachments/assets/24a55d1c-7937-4cef-87f8-cd8778b5f009" />
-
-### 方式三：本地编译
+### 本地编译
 
 ```bash
-# 1. 下载OpenWrt SDK
-wget https://downloads.openwrt.org/releases/22.03.7/targets/rockchip/armv8/openwrt-sdk-22.03.7-rockchip-armv8_gcc-11.2.0_musl.Linux-x86_64.tar.xz
-tar -xJf openwrt-sdk-*.tar.xz
-cd openwrt-sdk-*/
-
-# 2. 克隆项目
+# 1. 准备 OpenWrt SDK 或完整源码树
+# 2. 将项目放入 package/ 或 feeds 目录
 git clone https://github.com/EasyTier/luci-app-easytier.git package/luci-app-easytier
 
-# 3. 更新feeds并配置
+# 3. 更新 feeds（完整源码树）
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 make defconfig
@@ -82,167 +69,70 @@ make defconfig
 # 4. 编译
 make package/luci-app-easytier/compile V=s
 
-# 5. 查找生成的ipk
-find bin/ -name "luci-app-easytier*.ipk"
-```
-
-## 📦 依赖
-
-- `kmod-tun` - TUN/TAP内核模块（必需）
-- `luci-compat` - LuCI兼容层
-
-安装前请确保已安装 `kmod-tun`：
-```bash
-opkg update
-opkg install kmod-tun
+# 5. 查找生成的安装包
+find bin/ -name "luci-app-easytier*"
 ```
 
 ## 🔧 使用说明
 
-### 首次配置
+1. 安装插件与 EasyTier 2.7.2 核心程序后，进入 **VPN → EasyTier**。
+2. 在 **配置 → 常规** 中配置网络名称、密钥、地址、监听器和对等节点。
+3. 在 **配置 → 高级** 中按需调整加密、NAT/P2P、中继、TUN、代理、VPN 门户以及 OpenWrt 集成选项。
+4. 点击 **保存并应用**。配置会先通过 `easytier-core --check-config` 校验，再提交并重载服务。
+5. 在 **状态** 中查看运行状态、版本和六个 CLI 标签页；在 **日志** 中查看系统日志中的 EasyTier 记录。
 
-1. 安装插件与核心包后，进入 **VPN → EasyTier**
-2. 确认 `easytier-core` 与 `easytier-cli` 已存在于 `/usr/bin`（如需自定义路径，可用 UCI 项 `easytierbin` 指定）
-3. 在 **EasyTier Core** 页面配置网络参数
-4. 启用并保存配置
+### 配置源
 
-### 配置方式
+- UCI 配置：`/etc/config/easytier`，唯一配置源，配置段为 `easytier.main`
+- 运行时 TOML：`/var/run/easytier/easytier.toml`，由服务启动/重载时生成，不提供手工编辑入口
+- 运行时 RPC 地址：`/var/run/easytier/rpc-portal`
+- 旧版匿名 `config easytier` 配置会在升级后自动迁移到 `main`，原文件备份为 `/etc/config/easytier.old`；无法映射的旧启动方式/额外参数等字段不再生效
 
-支持两种配置方式：
+### OpenWrt 集成说明
 
-1. **命令行参数**：通过LuCI界面配置各项参数
-2. **配置文件**：使用 `/etc/easytier/config.toml` 配置文件
+- **自动防火墙**：根据 `listeners` 自动放行 WAN 入站端口，并维护 `EasyTier` 防火墙区域和内部网络别名；不会自动放行 RPC、SOCKS5 或 VPN Portal。
+- **访问控制**：允许 EasyTier 虚拟网络与 LAN/WAN 之间的转发；WAN 相关选项存在安全风险，请按需开启。
+- **连通性检查**：定期先做外网预检，再检查配置的 IPv4 地址；全部不可达时仅重启 `core` 实例，watchdog 继续运行。
 
-### 功能页面
+## 🛠️ 开发
 
-- **状态** - 查看运行状态、版本信息与连接信息
-- **EasyTier Core** - 配置核心参数（网络名称、密钥、节点等）
-- **日志** - 查看运行日志，支持级别过滤
+本项目使用：
 
-## 🛠️ 开发指南
+- **前端**：LuCI JavaScript（`form`、`ui`、`rpc`、`poll`、`tools.views`）
+- **后端辅助**：ucode（rpcd 插件、UCI → TOML 生成、校验、防火墙同步）
+- **服务管理**：procd 具名实例 `core` / `watchdog`
+- **日志**：OpenWrt 系统日志 + LuCI `LogreadBox`
 
-### 技术栈
-
-- **后端**: Lua 5.1 (LuCI旧架构)
-- **前端**: HTML + CSS + ES5 JavaScript
-- **渲染**: 服务器端渲染 (SSR)
-- **国际化**: LuCI原生i18n (.po文件)
-
-### 开发要求
-
-#### 兼容性原则
-- ✅ 必须兼容 OpenWrt 18.06 ~ 26.x
-- ✅ 使用 LuCI Lua1 架构（同时兼容Lua2）
-- ❌ 禁止使用 LuCI JS框架 (view.js/form.js/rpc.js)
-- ❌ 禁止使用 ES6+ 语法 (let/const/箭头函数/fetch)
-
-#### 前端规范
-```javascript
-// ✅ 允许
-var xhr = new XMLHttpRequest();
-function handleClick() { }
-document.getElementById('id');
-
-// ❌ 禁止
-const data = await fetch('/api');
-let result = () => {};
-import module from 'module';
-```
-
-#### 后端规范
-```lua
--- ✅ 使用 Lua1 API
-local http = require "luci.http"
-local uci = require "luci.model.uci".cursor()
-http.write_json({success = true})
-
--- ❌ 禁止 Lua2 特有语法
--- 不使用新版 LuCI JS API
-```
-
-#### 国际化
-```lua
--- Lua中
-local translate = i18n.translate
-translate("Text to translate")
-
--- HTM模板中
-<%:Text to translate%>
-
--- JavaScript中（由Lua注入）
-var msg = '<%=translate("Text")%>';
-```
-
-### 目录结构
-
-```
-luci-app-easytier/
-├── luasrc/
-│   ├── controller/
-│   │   └── easytier.lua          # 路由和API控制器
-│   ├── model/cbi/
-│   │   ├── easytier.lua          # 配置页面
-│   │   └── easytier_status.lua   # 状态页面
-│   └── view/easytier/
-│       ├── easytier_status.htm   # 状态页面模板
-│       ├── easytier_log.htm      # 日志页面
-│       └── ...
-├── root/
-│   ├── etc/
-│   │   ├── config/easytier       # UCI配置文件
-│   │   ├── init.d/easytier       # 启动脚本
-│   │   └── easytier/             # 配置目录
-│   └── usr/share/easytier/
-│       ├── firewall.sh           # 防火墙管理脚本
-│       └── utils.sh              # 公共函数
-├── po/
-│   ├── zh_Hans/easytier.po       # 简体中文翻译
-│   └── templates/easytier.pot    # 翻译模板
-└── Makefile                      # OpenWrt包定义
-```
-
-### API设计规范
-
-```lua
--- API路径格式
-entry({"admin", "vpn", "easytier", "api_name"}, call("function_name")).leaf = true
-
--- 返回JSON格式
-function api_name()
-    luci.http.prepare_content("application/json")
-    luci.http.write_json({
-        success = true,
-        data = {},
-        message = "Success"
-    })
-end
-```
-
-### 提交代码
-
-1. Fork项目并创建分支
-2. 确保代码符合开发规范
-3. 测试在 OpenWrt 18.06 和最新版本上的兼容性
-4. 提交Pull Request
-
-详细开发规范请参考 [开发指南](DEVELOPMENT.md)
+不再使用 Lua1 控制器、CBI 模型、HTM 模板和 `luci-compat`。详细架构、接口和开发规范请参阅 [开发指南](DEVELOPMENT.md)。
 
 ## 🐛 故障排除
 
 ### 安装后界面不显示
+
 ```bash
-# 清除LuCI缓存
-rm -rf /tmp/luci-*
-# 重新登录LuCI界面
+rm -rf /tmp/luci-indexcache /tmp/luci-modulecache
 ```
 
-### util.pcdata 警告
+然后重新登录 LuCI。
+
+### 查看服务状态与系统日志
+
 ```bash
-sed -i 's/util.pcdata/xml.pcdata/g' /usr/lib/lua/luci/model/cbi/easytier.lua
+/etc/init.d/easytier status
+logread -e easytier
 ```
 
-### 配置文件冲突
-升级时如果提示配置文件冲突，旧配置会保留，新配置保存为 `/etc/config/easytier-opkg`，可以忽略此报错。
+### 配置保存后未生效
+
+检查保存时弹出的校验错误，或手动验证：
+
+```bash
+/usr/bin/ucode /usr/libexec/easytier/config.uc validate
+```
+
+### 日志页为空
+
+确认服务已启动、日志级别不是 `off`，并确认 OpenWrt 版本为 23.05 及以上。日志页只显示系统日志中包含 `easytier` 的记录，不提供清空系统日志功能。
 
 ## 📄 许可证
 
@@ -253,9 +143,3 @@ sed -i 's/util.pcdata/xml.pcdata/g' /usr/lib/lua/luci/model/cbi/easytier.lua
 - [EasyTier 官方仓库](https://github.com/EasyTier/EasyTier)
 - [EasyTier 官方文档](https://easytier.cn)
 - [OpenWrt 官网](https://openwrt.org)
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
----

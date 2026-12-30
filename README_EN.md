@@ -3,251 +3,143 @@
 English | [简体中文](README.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![OpenWrt](https://img.shields.io/badge/OpenWrt-18.06--26.x-orange.svg)](https://openwrt.org)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/EasyTier/luci-app-easytier)
+[![OpenWrt](https://img.shields.io/badge/OpenWrt-22.03%2B-orange.svg)](https://openwrt.org)
 
-OpenWrt LuCI web interface for managing [EasyTier](https://github.com/EasyTier/EasyTier) - a simple, secure, and decentralized VPN networking solution.
+OpenWrt LuCI web interface for managing [EasyTier](https://github.com/EasyTier/EasyTier) **2.7.2**, a simple, secure, decentralized VPN solution.
+
+This rewrite uses the modern LuCI JavaScript framework and no longer depends on Lua1/CBI, HTM templates, or `luci-compat`.
 
 ## ✨ Features
 
-- 🎨 Modern UI design with automatic light/dark theme switching
-- 📱 Perfect adaptation for mobile and desktop devices
-- 🌍 Full Chinese/English internationalization support
--  Real-time performance metrics and version information
--  Flexible configuration management with backup and restore
+- **Status**: Shows whether EasyTier is running and its version. Six tabs (`Node`, `Peers`, `Routes`, `Peer Center`, `VPN Portal`, `Proxy`) call `easytier-cli` lazily and display the original output columns without prefetching or header translation.
+- **Configuration**: Only `General` and `Advanced` tabs, covering the main EasyTier 2.7.2 `easytier-core` options without a startup-method selector.
+- **OpenWrt integration**: Keeps Auto Firewall, Access Control, and Connectivity Check. The service synchronizes firewall zones, WAN listener rules, forwarding rules, and the watchdog automatically.
+- **Log**: Service and helper logs go to the OpenWrt system log; the page uses the standard LuCI `LogreadBox` component (OpenWrt 23.05+).
+- **Languages**: English by default, with Simplified Chinese translations.
+- **Validation**: Before applying, the generated TOML is validated with `easytier-core --check-config`. Invalid configuration is not applied and the running instance is preserved.
 
 ## 📋 Compatibility
 
-### OpenWrt Versions
-- ✅ OpenWrt 18.06 / 18.08
-- ✅ OpenWrt 19.x ~ 26.x
-- ✅ Support for IPK (22.03.x) and APK (SNAPSHOT) package formats
-
-### Architecture Support
-- ARM: aarch64, armv7, arm
-- MIPS: mips, mipsel
-- x86: x86_64
-
-## 🚀 Quick Start
-
-### Method 1: Using Pre-compiled Packages
-
-1. Download the package for your architecture from [Releases](https://github.com/EasyTier/luci-app-easytier/releases)
-2. Upload to OpenWrt's `/tmp` directory
-3. Install:
-
-```bash
-# IPK package (OpenWrt 22.03.x)
-opkg install /tmp/luci-app-easytier_*.ipk
-
-# APK package (OpenWrt SNAPSHOT)
-apk add --allow-untrusted /tmp/luci-app-easytier_*.apk
-```
-
-4. Refresh your browser or re-login to LuCI interface
-5. Make sure `easytier-core` and `easytier-cli` exist in `/usr/bin` (provided by the core package, or placed manually)
-
-### Method 2: GitHub Actions Auto-build
-
-1. Fork this repository
-2. Modify the architecture list in `.github/workflows/build.yml` (optional)
-3. Go to Actions page and manually trigger the `Build-OpenWrt-EasyTier` workflow
-4. Enter version number (e.g., `v1.0.0`) and release notes
-5. Wait for compilation to complete and download from Releases
-
-<img width="2727" height="866" alt="image" src="https://github.com/user-attachments/assets/24a55d1c-7937-4cef-87f8-cd8778b5f009" />
-
-### Method 3: Local Compilation
-
-```bash
-# 1. Download OpenWrt SDK
-wget https://downloads.openwrt.org/releases/22.03.7/targets/rockchip/armv8/openwrt-sdk-22.03.7-rockchip-armv8_gcc-11.2.0_musl.Linux-x86_64.tar.xz
-tar -xJf openwrt-sdk-*.tar.xz
-cd openwrt-sdk-*/
-
-# 2. Clone the repository
-git clone https://github.com/EasyTier/luci-app-easytier.git package/luci-app-easytier
-
-# 3. Update feeds and configure
-./scripts/feeds update -a
-./scripts/feeds install -a
-make defconfig
-
-# 4. Compile
-make package/luci-app-easytier/compile V=s
-
-# 5. Find the generated ipk
-find bin/ -name "luci-app-easytier*.ipk"
-```
+- OpenWrt 22.03.7, 23.05, 24.10, 25.12, and SNAPSHOT
+- The Log page requires the LuCI log component available in OpenWrt 23.05+
+- IPK and APK packages are supported
+- Architecture support depends on the EasyTier core package: ARM, MIPS, x86, etc.
 
 ## 📦 Dependencies
 
-- `kmod-tun` - TUN/TAP kernel module (required)
-- `luci-compat` - LuCI compatibility layer
+- `kmod-tun`: TUN/TAP kernel module
+- `luci-base`: LuCI JavaScript framework and `ucode` runtime
+- EasyTier 2.7.2 binaries: `/usr/bin/easytier-core` and `/usr/bin/easytier-cli`
 
-Ensure `kmod-tun` is installed before installation:
+Make sure the TUN module and EasyTier core package are installed:
+
 ```bash
 opkg update
 opkg install kmod-tun
 ```
 
+## 🚀 Installation
+
+### Pre-built packages
+
+Download the package for your architecture from [Releases](https://github.com/EasyTier/luci-app-easytier/releases), upload it to `/tmp`, then install:
+
+```bash
+# IPK (OpenWrt 22.03 / 23.05 / 24.10)
+opkg install /tmp/luci-app-easytier_*.ipk
+
+# APK (OpenWrt 25.12 / SNAPSHOT)
+apk add --allow-untrusted /tmp/luci-app-easytier_*.apk
+```
+
+Refresh your browser or log in to LuCI again after installation.
+
+### Local build
+
+```bash
+# 1. Prepare an OpenWrt SDK or source tree
+# 2. Place the project under package/ or feeds/
+git clone https://github.com/EasyTier/luci-app-easytier.git package/luci-app-easytier
+
+# 3. Update feeds (for a full source tree)
+./scripts/feeds update -a
+./scripts/feeds install -a
+make defconfig
+
+# 4. Build
+make package/luci-app-easytier/compile V=s
+
+# 5. Locate the package
+find bin/ -name "luci-app-easytier*"
+```
+
 ## 🔧 Usage
 
-### Initial Configuration
+1. Install the plugin and EasyTier 2.7.2 core binaries, then open **VPN → EasyTier**.
+2. Configure network name, secret, addressing, listeners, and peers under **Configuration → General**.
+3. Adjust encryption, NAT/P2P, relay, TUN, proxy, VPN portal, and OpenWrt integration options under **Configuration → Advanced**.
+4. Click **Save & Apply**. The configuration is validated with `easytier-core --check-config`, then committed and reloaded.
+5. Use **Status** to check the running state, version, and six lazy CLI tabs; use **Log** to view EasyTier system log records.
 
-1. After installing the plugin and a core package, navigate to **VPN → EasyTier**
-2. Make sure `easytier-core` and `easytier-cli` exist in `/usr/bin` (for a custom path, set the `easytierbin` UCI option)
-3. Configure network parameters on the **EasyTier Core** page
-4. Enable and save the configuration
+### Configuration source
 
-### Configuration Methods
+- UCI configuration: `/etc/config/easytier`, the single source of truth, section `easytier.main`
+- Runtime TOML: `/var/run/easytier/easytier.toml`, generated when the service starts or reloads; there is no manual editor
+- Runtime RPC address: `/var/run/easytier/rpc-portal`
+- Legacy anonymous `config easytier` sections are migrated to `main` on upgrade; the old file is backed up as `/etc/config/easytier.old`. Legacy startup-method and extra-argument fields that cannot be mapped are ignored.
 
-Two configuration methods are supported:
+### OpenWrt integration
 
-1. **Command-line parameters**: Configure parameters through the LuCI interface
-2. **Configuration file**: Use the `/etc/easytier/config.toml` configuration file
+- **Auto Firewall**: Opens WAN inbound ports derived from `listeners` and maintains the `EasyTier` firewall zone and internal network alias. RPC, SOCKS5, and VPN Portal are never opened automatically.
+- **Access Control**: Allows forwarding between the EasyTier virtual network and LAN/WAN. WAN-related options carry security risks; enable them only when needed.
+- **Connectivity Check**: Runs an internet precheck, then checks the configured IPv4 addresses. If all checks fail, only the `core` instance is restarted while the watchdog keeps running.
 
-### Function Pages
+## 🛠️ Development
 
-- **Status** - View running status, version info, and connection info
-- **EasyTier Core** - Configure core parameters (network name, secret key, nodes, etc.)
-- **Logs** - View running logs with level filtering support
+This project uses:
 
-## 🛠️ Development Guide
+- **Frontend**: LuCI JavaScript (`form`, `ui`, `rpc`, `poll`, `tools.views`)
+- **Backend helpers**: ucode (rpcd plugin, UCI → TOML generation, validation, firewall synchronization)
+- **Service management**: procd named instances `core` / `watchdog`
+- **Logging**: OpenWrt system log + LuCI `LogreadBox`
 
-### Tech Stack
-
-- **Backend**: Lua 5.1 (LuCI legacy architecture)
-- **Frontend**: HTML + CSS + ES5 JavaScript
-- **Rendering**: Server-side rendering (SSR)
-- **Internationalization**: LuCI native i18n (.po files)
-
-### Development Requirements
-
-#### Compatibility Principles
-- ✅ Must be compatible with OpenWrt 18.06 ~ 26.x
-- ✅ Use LuCI Lua1 architecture (also compatible with Lua2)
-- ❌ Do not use LuCI JS framework (view.js/form.js/rpc.js)
-- ❌ Do not use ES6+ syntax (let/const/arrow functions/fetch)
-
-#### Frontend Standards
-```javascript
-// ✅ Allowed
-var xhr = new XMLHttpRequest();
-function handleClick() { }
-document.getElementById('id');
-
-// ❌ Forbidden
-const data = await fetch('/api');
-let result = () => {};
-import module from 'module';
-```
-
-#### Backend Standards
-```lua
--- ✅ Use Lua1 API
-local http = require "luci.http"
-local uci = require "luci.model.uci".cursor()
-http.write_json({success = true})
-
--- ❌ Do not use Lua2-specific syntax
--- Do not use new LuCI JS API
-```
-
-#### Internationalization
-```lua
--- In Lua
-local translate = i18n.translate
-translate("Text to translate")
-
--- In HTM templates
-<%:Text to translate%>
-
--- In JavaScript (injected by Lua)
-var msg = '<%=translate("Text")%>';
-```
-
-### Directory Structure
-
-```
-luci-app-easytier/
-├── luasrc/
-│   ├── controller/
-│   │   └── easytier.lua          # Routes and API controller
-│   ├── model/cbi/
-│   │   ├── easytier.lua          # Configuration page
-│   │   └── easytier_status.lua   # Status page
-│   └── view/easytier/
-│       ├── easytier_status.htm   # Status page template
-│       ├── easytier_log.htm      # Log page
-│       └── ...
-├── root/
-│   ├── etc/
-│   │   ├── config/easytier       # UCI config file
-│   │   ├── init.d/easytier       # Init script
-│   │   └── easytier/             # Config directory
-│   └── usr/share/easytier/
-│       ├── firewall.sh           # Firewall management script
-│       └── utils.sh              # Shared helper functions
-├── po/
-│   ├── zh_Hans/easytier.po       # Simplified Chinese translation
-│   └── templates/easytier.pot    # Translation template
-└── Makefile                      # OpenWrt package definition
-```
-
-### API Design Standards
-
-```lua
--- API path format
-entry({"admin", "vpn", "easytier", "api_name"}, call("function_name")).leaf = true
-
--- Return JSON format
-function api_name()
-    luci.http.prepare_content("application/json")
-    luci.http.write_json({
-        success = true,
-        data = {},
-        message = "Success"
-    })
-end
-```
-
-### Contributing Code
-
-1. Fork the project and create a branch
-2. Ensure code complies with development standards
-3. Test compatibility on OpenWrt 18.06 and the latest version
-4. Submit a Pull Request
+Lua1 controllers, CBI models, HTM templates, and `luci-compat` are no longer used. See the [Development Guide](DEVELOPMENT_EN.md) for architecture, interfaces, and conventions.
 
 ## 🐛 Troubleshooting
 
-### Interface Not Showing After Installation
+### UI not showing after installation
+
 ```bash
-# Clear LuCI cache
-rm -rf /tmp/luci-*
-# Re-login to LuCI interface
+rm -rf /tmp/luci-indexcache /tmp/luci-modulecache
 ```
 
-### util.pcdata Warning
+Then log in to LuCI again.
+
+### Service status and system log
+
 ```bash
-sed -i 's/util.pcdata/xml.pcdata/g' /usr/lib/lua/luci/model/cbi/easytier.lua
+/etc/init.d/easytier status
+logread -e easytier
 ```
 
-### Configuration File Conflict
-When upgrading, if a configuration file conflict is prompted, the old configuration will be retained and the new configuration saved as `/etc/config/easytier-opkg`. You can ignore this error.
+### Configuration not applied after saving
+
+Check the validation error shown after saving, or validate manually:
+
+```bash
+/usr/bin/ucode /usr/libexec/easytier/config.uc validate
+```
+
+### Empty log page
+
+Make sure the service is running, the log level is not `off`, and OpenWrt is 23.05 or newer. The page only shows system log lines containing `easytier` and does not clear the system log.
 
 ## 📄 License
 
-This project is licensed under the [Apache License 2.0](LICENSE).
+Licensed under the [Apache License 2.0](LICENSE).
 
-## 🔗 Related Links
+## 🔗 Related links
 
-- [EasyTier Official Repository](https://github.com/EasyTier/EasyTier)
-- [EasyTier Official Documentation](https://easytier.cn)
-- [OpenWrt Official Website](https://openwrt.org)
-
-## 🤝 Contributing
-
-Issues and Pull Requests are welcome!
-
----
+- [EasyTier repository](https://github.com/EasyTier/EasyTier)
+- [EasyTier documentation](https://easytier.cn)
+- [OpenWrt website](https://openwrt.org)
