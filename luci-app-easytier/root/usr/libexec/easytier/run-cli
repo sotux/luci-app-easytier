@@ -1,0 +1,68 @@
+#!/bin/sh
+# Execute a whitelisted easytier-cli status command with a timeout and output cap.
+
+PROG=/usr/bin/easytier-cli
+TIMEOUT=8
+MAX_BYTES=2097152
+RPC_PORTAL="$1"
+COMMAND="$2"
+
+case "$COMMAND" in
+	node|peer|route|peer-center|vpn-portal|proxy)
+		;;
+	*)
+		echo "unsupported easytier-cli command: $COMMAND" >&2
+		exit 64
+		;;
+esac
+
+if ! printf '%s' "$RPC_PORTAL" | grep -Eq '^[0-9A-Za-z.:_-]+$|^\[[0-9A-Fa-f:]+\]:[0-9]{1,5}$'; then
+	echo "invalid RPC portal address" >&2
+	exit 65
+fi
+
+OUT="$(mktemp /tmp/easytier-cli.XXXXXX)" || exit 70
+ERR="$(mktemp /tmp/easytier-cli.XXXXXX)" || {
+	rm -f "$OUT"
+	exit 70
+}
+TIMED="$(mktemp /tmp/easytier-cli-timeout.XXXXXX)" || {
+	rm -f "$OUT" "$ERR"
+	exit 70
+}
+
+cleanup() {
+	rm -f "$OUT" "$ERR" "$TIMED"
+}
+trap cleanup EXIT INT TERM
+
+"$PROG" --rpc-portal "$RPC_PORTAL" --no-trunc --output table "$COMMAND" >"$OUT" 2>"$ERR" &
+PID=$!
+
+(
+	sleep "$TIMEOUT"
+	echo timeout >"$TIMED"
+	kill -TERM "$PID" 2>/dev/null
+) &
+WATCHER=$!
+
+wait "$PID"
+CODE=$?
+kill "$WATCHER" 2>/dev/null
+wait "$WATCHER" 2>/dev/null
+
+if [ -f "$TIMED" ] && [ -s "$TIMED" ]; then
+	echo "easytier-cli timed out after ${TIMEOUT} seconds" >&2
+	exit 124
+fi
+
+SIZE="$(wc -c <"$OUT")"
+if [ "$SIZE" -gt "$MAX_BYTES" ]; then
+	echo "easytier-cli output exceeded ${MAX_BYTES} bytes" >&2
+	exit 125
+fi
+
+cat "$OUT"
+cat "$ERR" >&2
+
+exit "$CODE"

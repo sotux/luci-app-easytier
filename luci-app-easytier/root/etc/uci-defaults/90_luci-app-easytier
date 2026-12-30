@@ -1,0 +1,33 @@
+#!/bin/sh
+
+if [ -x /etc/init.d/easytier ]; then
+	chmod +x /etc/init.d/easytier
+	/etc/init.d/easytier enable
+fi
+
+if [ ! -f /etc/config/easytier ]; then
+	cat >/etc/config/easytier <<'EOF'
+config easytier 'main'
+	option enabled '0'
+	option auto_config_firewall '1'
+	option check '0'
+	option checktime '2'
+	option instance_name 'default'
+	option rpc_portal '127.0.0.1:15888'
+	option console_log_level 'info'
+	list listeners 'tcp://0.0.0.0:11010'
+	list listeners 'udp://0.0.0.0:11010'
+	list listeners 'wg://0.0.0.0:11011'
+EOF
+fi
+
+if uci -q get easytier.main >/dev/null; then
+	if [ -z "$(uci -q get easytier.main.instance_id)" ]; then
+		uuid="$(cat /proc/sys/kernel/random/uuid 2>/dev/null)"
+		[ -n "$uuid" ] && uci -q set easytier.main.instance_id="$uuid"
+		uci -q commit easytier
+	fi
+fi
+
+rm -rf /tmp/luci-indexcache /tmp/luci-modulecache
+exit 0

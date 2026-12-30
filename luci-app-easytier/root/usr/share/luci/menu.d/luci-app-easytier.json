@@ -1,0 +1,35 @@
+{
+	"admin/vpn/easytier": {
+		"title": "EasyTier",
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [ "luci-app-easytier" ]
+		}
+	},
+	"admin/vpn/easytier/status": {
+		"title": "Status",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "easytier/status"
+		}
+	},
+	"admin/vpn/easytier/config": {
+		"title": "Configuration",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "easytier/config"
+		}
+	},
+	"admin/vpn/easytier/log": {
+		"title": "Log",
+		"order": 30,
+		"action": {
+			"type": "view",
+			"path": "easytier/log"
+		}
+	}
+}

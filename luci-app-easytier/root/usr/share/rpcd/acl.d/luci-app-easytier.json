@@ -1,11 +1,16 @@
 {
-  "luci-app-easytier": {
-    "description": "Grant UCI access for luci-app-easytier",
-    "read": {
-      "uci": [ "easytier" ]
-    },
-    "write": {
-      "uci": [ "easytier" ]
-    }
-  }
+	"luci-app-easytier": {
+		"description": "Grant UCI, service, CLI and log access for luci-app-easytier",
+		"read": {
+			"ubus": {
+				"service": [ "list" ],
+				"log": [ "read" ],
+				"luci.easytier": [ "version", "cli", "validate" ]
+			},
+			"uci": [ "easytier" ]
+		},
+		"write": {
+			"uci": [ "easytier" ]
+		}
+	}
 }
