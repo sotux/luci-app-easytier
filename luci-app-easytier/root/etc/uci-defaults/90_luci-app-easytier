@@ -1,5 +1,7 @@
 #!/bin/sh
 
+UCODE=/usr/bin/ucode
+
 if [ -x /etc/init.d/easytier ]; then
 	chmod +x /etc/init.d/easytier
 	/etc/init.d/easytier enable
@@ -19,6 +21,10 @@ config easytier 'main'
 	list listeners 'udp://0.0.0.0:11010'
 	list listeners 'wg://0.0.0.0:11011'
 EOF
+fi
+
+if [ -f /etc/config/easytier ] && ! uci -q get easytier.main >/dev/null 2>&1; then
+	"$UCODE" /usr/libexec/easytier/config.uc migrate >/dev/null 2>&1 || true
 fi
 
 if uci -q get easytier.main >/dev/null; then

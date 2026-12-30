@@ -1,7 +1,7 @@
 'use strict';
 
 import { cursor } from 'uci';
-import { open, unlink, mkstemp, mkdir } from 'fs';
+import { open, unlink, mkstemp, mkdir, access } from 'fs';
 import {
 	toml_quote,
 	toml_array,
@@ -489,4 +489,316 @@ export function validate_config() {
 		message = 'easytier-core rejected the generated configuration';
 
 	return { ok: code == 0, message: code == 0 ? '' : message };
+}
+
+function mig_str(section, name) {
+	let value = section[name];
+	if (value == null)
+		return '';
+	if (type(value) == 'array')
+		return length(value) > 0 ? trim('' + value[0]) : '';
+	return trim('' + value);
+}
+
+function mig_list(section, name) {
+	let value = section[name];
+	let out = [];
+
+	if (value == null)
+		return out;
+
+	if (type(value) == 'array') {
+		for (let item in value) {
+			let text = trim('' + item);
+			if (text != '')
+				push(out, text);
+		}
+	}
+	else {
+		let text = trim('' + value);
+		if (text != '')
+			push(out, text);
+	}
+
+	return out;
+}
+
+function mig_split(values) {
+	let out = [];
+
+	for (let value in values) {
+		let text = replace('' + value, /[,\t\r\n ]+/, ' ');
+		for (let item in split(text, ' ')) {
+			item = trim(item);
+			if (item != '')
+				push(out, item);
+		}
+	}
+
+	return out;
+}
+
+function mig_bool(section, name, fallback) {
+	let value = mig_str(section, name);
+	if (value == '')
+		return fallback;
+	return value == '1' || value == 'true' || value == 'yes' || value == 'on';
+}
+
+function mig_port(value) {
+	value = trim('' + value);
+	if (!match(value, /^[0-9]{1,5}$/))
+		return '';
+	let port = int(value);
+	return port >= 1 && port <= 65535 ? '' + port : '';
+}
+
+function mig_set(uci, name, value) {
+	value = trim('' + value);
+	if (value != '')
+		uci.set('easytier', 'main', name, value);
+}
+
+function mig_set_list(uci, name, values) {
+	if (length(values) > 0)
+		uci.set('easytier', 'main', name, values);
+}
+
+function mig_copy(uci, section, old_name, new_name) {
+	let value = mig_str(section, old_name);
+	if (value != '')
+		mig_set(uci, new_name, value);
+}
+
+function mig_copy_list(uci, section, old_name, new_name) {
+	let values = mig_list(section, old_name);
+	if (length(values) > 0)
+		mig_set_list(uci, new_name, values);
+}
+
+function mig_vpn_portal(value) {
+	if (substr(value, 0, 5) != 'wg://')
+		return value;
+
+	let rest = substr(value, 5);
+	let slash = index(rest, '/');
+	if (slash < 0)
+		return value;
+
+	return substr(value, 0, 5 + slash);
+}
+
+function mig_compression(value) {
+	let lower = lc(value);
+	if (lower == 'none')
+		return 'None';
+	if (lower == 'zstd')
+		return 'Zstd';
+	if (lower == 'lzo')
+		return 'Lzo';
+	return value;
+}
+
+export function migrate_legacy_config() {
+	let uci = cursor();
+	uci.load('easytier');
+
+	let all = uci.get_all('easytier') ?? {};
+	if (all.main != null && all.main['.type'] == 'easytier')
+		return { migrated: false, reason: 'main section already exists' };
+
+	let old_sid = null;
+	for (let sid in all) {
+		if (all[sid]['.type'] == 'easytier') {
+			old_sid = sid;
+			break;
+		}
+	}
+
+	if (old_sid == null)
+		return { migrated: false, reason: 'no legacy easytier section found' };
+
+	let old = all[old_sid];
+
+	if (access('/etc/config/easytier') == true && access('/etc/config/easytier.old') != true)
+		system('cp -f /etc/config/easytier /etc/config/easytier.old >/dev/null 2>&1');
+
+	uci.set('easytier', 'main', 'easytier');
+
+	mig_copy(uci, old, 'enabled', 'enabled');
+	mig_copy(uci, old, 'network_name', 'network_name');
+	mig_copy(uci, old, 'network_secret', 'network_secret');
+	mig_copy(uci, old, 'ipaddr', 'ipv4');
+	mig_copy(uci, old, 'ip6addr', 'ipv6');
+
+	if (mig_bool(old, 'ip_dhcp', false))
+		mig_set(uci, 'dhcp', 'true');
+
+	mig_copy_list(uci, old, 'peeradd', 'peers');
+	mig_copy(uci, old, 'external_node', 'external_node');
+	mig_copy_list(uci, old, 'proxy_network', 'proxy_networks');
+	mig_copy_list(uci, old, 'mapped_listeners', 'mapped_listeners');
+
+	let rpc_portal = mig_str(old, 'rpc_portal');
+	if (rpc_portal != '' && rpc_portal != '0') {
+		if (match(rpc_portal, /^[0-9]+$/))
+			rpc_portal = '127.0.0.1:' + rpc_portal;
+		mig_set(uci, 'rpc_portal', rpc_portal);
+	}
+
+	let rpc_whitelist = mig_split(mig_list(old, 'rpc_portal_whitelist'));
+	if (length(rpc_whitelist) > 0)
+		mig_set_list(uci, 'rpc_portal_whitelist', rpc_whitelist);
+
+	let listenermode = mig_str(old, 'listenermode');
+	let no_listener = listenermode == 'OFF';
+	if (no_listener)
+		mig_set(uci, 'no_listener', '1');
+
+	let listeners = [];
+	let tcp_port = mig_port(mig_str(old, 'tcp_port'));
+	let ws_port = mig_port(mig_str(old, 'ws_port'));
+	let wss_port = mig_port(mig_str(old, 'wss_port'));
+	let wg_port = mig_port(mig_str(old, 'wg_port'));
+	let quic_port = mig_port(mig_str(old, 'quic_port'));
+
+	if (tcp_port != '') {
+		push(listeners, 'tcp://0.0.0.0:' + tcp_port);
+		push(listeners, 'udp://0.0.0.0:' + tcp_port);
+	}
+	if (ws_port != '')
+		push(listeners, 'ws://0.0.0.0:' + ws_port);
+	if (wss_port != '')
+		push(listeners, 'wss://0.0.0.0:' + wss_port);
+	if (wg_port != '')
+		push(listeners, 'wg://0.0.0.0:' + wg_port);
+	if (quic_port != '')
+		push(listeners, 'quic://0.0.0.0:' + quic_port);
+
+	if (length(listeners) == 0 && !no_listener) {
+		push(listeners, 'tcp://0.0.0.0:11010');
+		push(listeners, 'udp://0.0.0.0:11010');
+		push(listeners, 'wg://0.0.0.0:11011');
+	}
+
+	if (length(listeners) > 0)
+		mig_set_list(uci, 'listeners', listeners);
+
+	mig_copy(uci, old, 'desvice_name', 'hostname');
+	mig_copy(uci, old, 'instance_name', 'instance_name');
+
+	let vpn_portal = mig_str(old, 'vpn_portal');
+	if (vpn_portal != '')
+		mig_set(uci, 'vpn_portal', mig_vpn_portal(vpn_portal));
+
+	mig_copy(uci, old, 'mtu', 'mtu');
+
+	let default_protocol = mig_str(old, 'default_protocol');
+	if (default_protocol != '' && default_protocol != '-')
+		mig_set(uci, 'default_protocol', default_protocol);
+
+	mig_copy(uci, old, 'tunname', 'dev_name');
+	mig_copy(uci, old, 'disable_encryption', 'disable_encryption');
+	mig_copy(uci, old, 'encryption_algorithm', 'encryption_algorithm');
+
+	if (old.multi_thread == null)
+		mig_set(uci, 'multi_thread', '0');
+	else
+		mig_copy(uci, old, 'multi_thread', 'multi_thread');
+
+	mig_copy(uci, old, 'multi_thread_count', 'multi_thread_count');
+	mig_copy(uci, old, 'disable_ipv6', 'disable_ipv6');
+	mig_copy(uci, old, 'latency_first', 'latency_first');
+
+	let comp = mig_str(old, 'comp');
+	if (comp != '')
+		mig_set(uci, 'compression', mig_compression(comp));
+
+	mig_copy(uci, old, 'exit_node', 'enable_exit_node');
+	mig_copy_list(uci, old, 'exit_nodes', 'exit_nodes');
+	mig_copy(uci, old, 'smoltcp', 'use_smoltcp');
+	mig_copy(uci, old, 'no_tun', 'no_tun');
+	mig_copy(uci, old, 'proxy_forward', 'proxy_forward_by_system');
+	mig_copy_list(uci, old, 'manual_routes', 'manual_routes');
+
+	let relay_network = mig_bool(old, 'relay_network', false);
+	let whitelist = mig_list(old, 'whitelist');
+	if (relay_network && length(whitelist) > 0)
+		mig_set(uci, 'relay_network_whitelist', join(' ', whitelist));
+
+	mig_copy(uci, old, 'socks_port', 'socks5');
+	mig_copy(uci, old, 'disable_p2p', 'disable_p2p');
+	mig_copy(uci, old, 'p2p_only', 'p2p_only');
+	mig_copy(uci, old, 'disable_udp', 'disable_udp_hole_punching');
+
+	let udp_whitelist = mig_split(mig_list(old, 'udp_white_port'));
+	if (length(udp_whitelist) > 0)
+		mig_set_list(uci, 'udp_whitelist', udp_whitelist);
+
+	mig_copy(uci, old, 'disable_tcp', 'disable_tcp_hole_punching');
+
+	let tcp_whitelist = mig_split(mig_list(old, 'tcp_white_port'));
+	if (length(tcp_whitelist) > 0)
+		mig_set_list(uci, 'tcp_whitelist', tcp_whitelist);
+
+	mig_copy(uci, old, 'disable_sym', 'disable_sym_hole_punching');
+	mig_copy(uci, old, 'relay_all', 'relay_all_peer_rpc');
+
+	if (old.bind_device == null)
+		mig_set(uci, 'bind_device', '0');
+	else
+		mig_copy(uci, old, 'bind_device', 'bind_device');
+
+	mig_copy(uci, old, 'kcp_proxy', 'enable_kcp_proxy');
+	mig_copy(uci, old, 'kcp_input', 'disable_kcp_input');
+	mig_copy(uci, old, 'disable_relay_kcp', 'disable_relay_kcp');
+	mig_copy(uci, old, 'relay_kcp', 'enable_relay_foreign_network_kcp');
+	mig_copy(uci, old, 'quic_proxy', 'enable_quic_proxy');
+	mig_copy(uci, old, 'quic_input', 'disable_quic_input');
+	mig_copy_list(uci, old, 'port_forward', 'port_forward');
+	mig_copy(uci, old, 'accept_dns', 'accept_dns');
+	mig_copy(uci, old, 'private_mode', 'private_mode');
+	mig_copy(uci, old, 'foreign_relay_bps_limit', 'foreign_relay_bps_limit');
+
+	let old_log = mig_str(old, 'log');
+	if (old_log != '')
+		mig_set(uci, 'console_log_level', old_log);
+
+	mig_copy(uci, old, 'auto_config_firewall', 'auto_config_firewall');
+
+	let forward = [];
+	for (let value in mig_list(old, 'et_forward')) {
+		if (value == 'etfwlan' || value == 'etfwwan' ||
+		    value == 'lanfwet' || value == 'wanfwet')
+			push(forward, value);
+	}
+	if (length(forward) > 0)
+		mig_set_list(uci, 'et_forward', forward);
+
+	let check = mig_bool(old, 'check', false);
+	let checkips = [];
+	for (let ip in mig_list(old, 'checkip')) {
+		if (is_ipv4(trim(ip)))
+			push(checkips, trim(ip));
+	}
+	if (length(checkips) > 0)
+		mig_set_list(uci, 'checkip', checkips);
+
+	if (check && length(checkips) > 0)
+		mig_set(uci, 'check', '1');
+	else if (old.check != null)
+		mig_set(uci, 'check', '0');
+
+	let checktime = mig_str(old, 'checktime');
+	if (match(checktime, /^[0-9]{1,2}$/)) {
+		let minutes = int(checktime);
+		if (minutes >= 1 && minutes <= 60)
+			mig_set(uci, 'checktime', '' + minutes);
+	}
+
+	uci.delete('easytier', old_sid);
+	uci.save('easytier');
+	uci.commit('easytier');
+
+	return { migrated: true, section: old_sid };
 }

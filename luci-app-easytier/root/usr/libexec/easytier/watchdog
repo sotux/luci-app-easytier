@@ -1,0 +1,137 @@
+#!/bin/sh
+
+LOG_TAG=easytier
+CORE_PIDFILE=/var/run/easytier/core.pid
+PRECHECK_IP=223.5.5.5
+SLEEP_PID=
+
+log() {
+	logger -t "$LOG_TAG" "$*"
+}
+
+pause() {
+	sleep "$1" &
+	SLEEP_PID=$!
+	wait "$SLEEP_PID" 2>/dev/null
+	SLEEP_PID=
+}
+
+trap 'if [ -n "$SLEEP_PID" ]; then kill "$SLEEP_PID" 2>/dev/null; fi; exit 0' TERM INT
+
+is_on() {
+	case "$1" in
+		1|true|yes|on) return 0 ;;
+		*) return 1 ;;
+	esac
+}
+
+valid_ipv4() {
+	local ip="$1" old_ifs octet count=0
+
+	case "$ip" in
+		''|*[!0-9.]*) return 1 ;;
+	esac
+
+	old_ifs="$IFS"
+	IFS=.
+	for octet in $ip; do
+		count=$((count + 1))
+		case "$octet" in
+			''|*[!0-9]*)
+				IFS="$old_ifs"
+				return 1
+				;;
+		esac
+		[ "$octet" -le 255 ] || {
+			IFS="$old_ifs"
+			return 1
+		}
+	done
+	IFS="$old_ifs"
+
+	[ "$count" -eq 4 ]
+}
+
+restart_core() {
+	local pid cmd
+
+	pid="$(cat "$CORE_PIDFILE" 2>/dev/null)"
+	case "$pid" in
+		''|*[!0-9]*)
+			log "cannot restart core: pidfile $CORE_PIDFILE is missing or invalid"
+			return 1
+			;;
+	esac
+
+	if [ ! -r "/proc/$pid/cmdline" ]; then
+		log "cannot restart core: process $pid is not running"
+		return 1
+	fi
+
+	cmd="$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null)"
+	case "$cmd" in
+		*easytier-core*) ;;
+		*)
+			log "cannot restart core: pid $pid is not easytier-core"
+			return 1
+			;;
+	esac
+
+	if ! kill -TERM "$pid" 2>/dev/null; then
+		log "failed to signal EasyTier core pid $pid"
+		return 1
+	fi
+
+	log "sent SIGTERM to EasyTier core pid $pid; procd will respawn it"
+}
+
+while true; do
+	enabled="$(uci -q get easytier.main.enabled 2>/dev/null)"
+	check="$(uci -q get easytier.main.check 2>/dev/null)"
+
+	if ! is_on "$enabled" || ! is_on "$check"; then
+		pause 30
+		continue
+	fi
+
+	minutes="$(uci -q get easytier.main.checktime 2>/dev/null)"
+	case "$minutes" in
+		''|*[!0-9]*) minutes=2 ;;
+	esac
+	if [ "$minutes" -lt 1 ] 2>/dev/null || [ "$minutes" -gt 60 ] 2>/dev/null; then
+		minutes=2
+	fi
+
+	valid_ips=""
+	for ip in $(uci -q get easytier.main.checkip 2>/dev/null); do
+		if valid_ipv4 "$ip"; then
+			valid_ips="${valid_ips:+$valid_ips }$ip"
+		fi
+	done
+
+	if [ -z "$valid_ips" ]; then
+		log "connectivity check skipped: no valid IPv4 check addresses"
+		pause 30
+		continue
+	fi
+
+	if ! /bin/ping -4 -c 2 -w 5 "$PRECHECK_IP" >/dev/null 2>&1; then
+		log "internet precheck failed ($PRECHECK_IP unreachable); skipping connectivity check"
+	else
+		online=0
+		for ip in $valid_ips; do
+			if /bin/ping -4 -c 2 -w 4 "$ip" >/dev/null 2>&1; then
+				online=1
+			else
+				log "connectivity check failed for $ip"
+			fi
+		done
+
+		if [ "$online" -ne 1 ]; then
+			log "all connectivity checks failed; restarting EasyTier core"
+			restart_core
+		fi
+	fi
+
+	pause $((minutes * 60))
+done
