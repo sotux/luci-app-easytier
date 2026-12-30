@@ -1,1611 +1,1002 @@
 msgid ""
-msgstr "Content-Type: text/plain; charset=UTF-8"
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:357
-msgid ""
-"<br>QUIC proxy-enabled nodes accessing this node will still use the original "
-"method. (--disable-quic-input parameter)"
 msgstr ""
+"Project-Id-Version: luci-app-easytier\n"
+"POT-Creation-Date: 2026-01-01 00:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier_status.lua:4
-msgid ""
-"A simple, secure, decentralized VPN solution for intranet penetration, "
-"implemented in Rust using the Tokio framework. Project URL: <a "
-"href=\"https://github.com/EasyTier/EasyTier\" target=\"_blank\">github.com/"
-"EasyTier/EasyTier</a>&nbsp;&nbsp;<a href=\"http://easytier.cn\" "
-"target=\"_blank\">Official Documentation</a>&nbsp;&nbsp;<a href=\"http://"
-"qm.qq.com/cgi-bin/qm/qr?"
-"_wv=1027&k=jhP2Z4UsEZ8wvfGPLrs0VwLKn_uz0Q_p&authKey=OGKSQLfg61YPCpVQuvx%2BxE7hUKBVBEVi9PljrDKbHlle6xqOXx8sOwPPTncMambK&noverify=0&group_code=949700262\" "
-"target=\"_blank\">QQ Group</a>&nbsp;&nbsp;"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:436
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:688
-msgid "ACL"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:641
-msgid "ACL Stats"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:432
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:316
 msgid "Access Control"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:382
-msgid "Additional command-line arguments passed to the backend process"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:337
+msgid "Addresses or CIDRs allowed to access the RPC portal."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:595
-msgid "Address Restricted"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:186
+msgid "Addressing"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:11
-msgid "Advanced Settings"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:142
+msgid "Advanced"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:483
-msgid "All Levels"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:209
+msgid "Allow this node to act as an exit node for other peers."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:317
-msgid "Allow Forwarding"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:246
-msgid "Allow this node to act as an exit node (--enable-exit-node parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:434
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:317
 msgid "Allow traffic from EasyTier virtual network to LAN"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:435
-msgid "Allow traffic from EasyTier virtual network to WAN"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:318
+msgid "Allow traffic from EasyTier virtual network to WAN (security risk)"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:436
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:319
 msgid "Allow traffic from LAN to EasyTier virtual network"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:437
-msgid "Allow traffic from WAN to EasyTier virtual network"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:320
+msgid "Allow traffic from WAN to EasyTier virtual network (security risk)"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:428
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:290
+msgid "Allowed TCP ports or port ranges."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:291
+msgid "Allowed UDP ports or port ranges."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:248
+msgid "Ask other peers to establish P2P even when they use lazy-p2p."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:315
 msgid "Auto Configure Firewall"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:417
-msgid "Auto Configure Interface"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:315
+msgid "Automatically manage EasyTier firewall zones, listener rules and access control."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:477
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:478
-msgid "Auto Refresh"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:309
+msgid "Automatically obtain a public IPv6 address from a peer sharing a prefix."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:429
-msgid "Automatically add and manage firewall rules"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:221
+msgid "Base64 credential private key for joining a network without a network secret."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:418
-msgid "Automatically create and configure the EasyTier network interface"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:298
+msgid "Base64 WireGuard server private key."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:323
-msgid ""
-"Bind the connector socket to the physical device to avoid routing issues."
-"<br>For example, if the subnet proxy segment conflicts with a peer node, "
-"binding the physical NIC enables normal communication. (--bind-device "
-"parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:216
+msgid "Base64 X25519 private key used in secure mode."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:322
-msgid "Bind to Physical NIC Only"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:219
+msgid "Base64 X25519 public key used in secure mode."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:643
-msgid "Cache Max Size"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:244
+msgid "Bind outbound connections to the selected device."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:644
-msgid "Cache Size"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:244
+msgid "Bind to Device"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:491
-msgid "Cancel"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:697
-msgid "Caused by"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:446
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:324
 msgid "Check IPs"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:490
-msgid "Clear Logs"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:275
+msgid "Compression"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:489
-msgid "Clear cached version and fetch latest version from GitHub?"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:275
+msgid "Compression algorithm used for peer traffic."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:581
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:635
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:639
-msgid "Client Config End"
+#: luci-app-easytier/root/usr/share/luci/menu.d/luci-app-easytier.json (admin/vpn/easytier/config)
+msgid "Configuration"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:580
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:634
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:638
-msgid "Client Config Start"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:361
+msgid "Configuration Error"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:446
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:452
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:458
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:464
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:470
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:476
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:482
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:488
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:494
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:500
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:506
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:512
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:320
-msgid "Collecting data..."
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:439
-msgid "Command Line"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:238
-msgid "Compression Algorithm"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:657
-msgid "Compression RX After"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:656
-msgid "Compression RX Before"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:659
-msgid "Compression TX After"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:658
-msgid "Compression TX Before"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:239
-msgid "Compression algorithm to use (--compression parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:22
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:24
-msgid "Configuration File"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:716
-msgid "Configuration File Content"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:492
-msgid "Confirm"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:589
-msgid "Connected"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:636
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:640
-msgid "Connected Clients"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:590
-msgid "Connecting"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:417
-msgid "Connection Information"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:645
-msgid "Connection Track"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:702
-msgid "Connection refused"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:442
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:323
 msgid "Connectivity Check"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:431
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:618
-msgid "Connector"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:338
+msgid "Console Log Level"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:617
-msgid "Connectors"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:292
+msgid "Convert TCP streams to KCP streams."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:330
-msgid ""
-"Convert TCP traffic to KCP traffic to reduce latency and improve speed."
-"<br>All nodes in the virtual network must be using EasyTier version v2.2.0 "
-"or higher for this feature. (--enable-kcp-proxy parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:294
+msgid "Convert TCP streams to QUIC streams."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:757
-msgid "Copied"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:221
+msgid "Credential"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:787
-msgid "Copy"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:222
+msgid "Credential File"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:198
-msgid ""
-"Custom name for the virtual TUN interface (--dev-name parameter)<br>If using "
-"web configuration, please use the same virtual network interface name as in "
-"the web config for firewall allowance"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:413
-msgid "Debug"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:21
-msgid "Default"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:188
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:235
 msgid "Default Protocol"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:176
-msgid ""
-"Defines the URL of the VPN portal, allowing other VPN clients to connect."
-"<br>Example: wg://0.0.0.0:11011/10.14.14.0/24 means the VPN portal is a "
-"WireGuard server listening on vpn.example.com:11010, and the VPN clients are "
-"in the 10.14.14.0/24 network (--vpn-portal parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:235
+msgid "Default protocol used when connecting to peers."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:562
-msgid "Destination"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:242
+msgid "DERP Map"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:678
-msgid "Destination Peer ID"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:188
+msgid "DHCP"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:587
-msgid "Direct"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:190
+msgid "DHCPv6"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:570
-msgid "Direct Peers"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:347
+msgid "Directory for EasyTier file logs."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:262
-msgid "Disable Built-in NAT"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:245
+msgid "Disable automatic P2P connections."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:203
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:251
+msgid "Disable birthday-attack based symmetric NAT hole punching."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:223
 msgid "Disable Encryption"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:229
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:223
+msgid "Disable encryption for peer traffic. All peers must use the same setting."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:191
 msgid "Disable IPv6"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:335
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:191
+msgid "Disable IPv6 support in EasyTier."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:293
 msgid "Disable KCP Input"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:289
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:245
 msgid "Disable P2P"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:290
-msgid ""
-"Disable P2P communication; only use nodes specified by -p to forward packets "
-"(--disable-p2p parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:354
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:295
 msgid "Disable QUIC Input"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:305
-msgid "Disable TCP"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:258
+msgid "Disable Relay Data"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:306
-msgid "Disable TCP hole punching (--disable-tcp-hole-punching parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:263
+msgid "Disable Relay KCP"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:297
-msgid "Disable UDP"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:264
+msgid "Disable Relay QUIC"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:298
-msgid "Disable UDP hole punching (--disable-udp-hole-punching parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:243
+msgid "Disable runtime UPnP/NAT-PMP port mapping."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:204
-msgid ""
-"Disable encryption for communication with peer nodes. If encryption is "
-"disabled, all other nodes must also have encryption disabled (-u parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:251
+msgid "Disable Symmetric NAT Hole Punching"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:340
-msgid "Disable relay kcp"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:250
+msgid "Disable TCP Hole Punching"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:313
-msgid "Disable sym"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:250
+msgid "Disable TCP hole punching."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:336
-msgid ""
-"Disallow other nodes from using KCP proxy TCP streams to this node.<br>KCP "
-"proxy-enabled nodes accessing this node will still use the original method. "
-"(--disable-kcp-input parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:249
+msgid "Disable UDP Hole Punching"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:591
-msgid "Disconnected"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:249
+msgid "Disable UDP hole punching."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:121
-msgid "Do Not Listen"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:243
+msgid "Disable UPnP"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:355
-msgid "Do not allow other nodes to use QUIC to proxy tcp streams to this node."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:343
+msgid "Disabled"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:259
-msgid ""
-"Do not create a TUN device; subnet proxying can still be used to access "
-"nodes (--no-tun parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:365
+msgid "Dismiss"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:230
-msgid "Do not use IPv6 (--disable-ipv6 parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:293
+msgid "Do not allow other peers to use KCP proxy to this node."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:714
-msgid "Domain"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:295
+msgid "Do not allow other peers to use QUIC proxy to this node."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:491
-msgid "Download Log"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:268
+msgid "Do not create a TUN device."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:394
-msgid "Duplicate extra parameter"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:198
+msgid "Do not listen on any port, only connect to peers."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:650
-msgid "ERROR: Wireguard VPN Portal Not Started"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:258
+msgid "Do not relay data packets for other peers."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/controller/easytier.lua:51
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:263
+msgid "Do not relay KCP packets for other peers."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:264
+msgid "Do not relay QUIC packets for other peers."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:138
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:176
+#: luci-app-easytier/root/usr/share/luci/menu.d/luci-app-easytier.json (admin/vpn/easytier)
 msgid "EasyTier"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/controller/easytier.lua:53
-msgid "EasyTier Core"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:113
+msgid "EasyTier is not running."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier_status.lua:3
-msgid "EasyTier Status"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:113
+msgid "EasyTier is running."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:13
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/log.js:6
+msgid "EasyTier Log"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:178
 msgid "Enable"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:59
-msgid "Enable DHCP"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:286
+msgid "Enable a SOCKS5 server on the specified port."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:245
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:215
+msgid "Enable authenticated secure mode."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:188
+msgid "Enable DHCP with true or false, or enter an initial IPv4 CIDR."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:190
+msgid "Enable DHCPv6 with true or false, or enter an initial IPv6 CIDR."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:209
 msgid "Enable Exit Node"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:329
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:281
+msgid "Enable forward error correction on UDP peer connections."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:292
 msgid "Enable KCP Proxy"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:233
-msgid "Enable Latency First"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:312
+msgid "Enable Magic DNS and modify the system DNS configuration."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:366
-msgid "Enable Magic DNS"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:220
-msgid "Enable Multithreading"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:371
-msgid "Enable Private Mode"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:348
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:294
 msgid "Enable QUIC Proxy"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:283
-msgid ""
-"Enable a SOCKS5 server to allow SOCKS5 clients to access the virtual "
-"network. Leave blank to disable (--socks5 parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:281
+msgid "Enable UDP FEC"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:443
-msgid ""
-"Enable connectivity check to specify remote device IPs; if all specified IPs "
-"fail to ping, the EasyTier program will restart."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:282
+msgid "Enable UDP FEC for KCP"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:221
-msgid ""
-"Enable multithreaded operation; single-threaded by default (--multi-thread "
-"parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:283
+msgid "Enable UDP FEC for QUIC"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:255
-msgid "Enable smoltcp stack for subnet proxying (--use-smoltcp parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:208
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:224
 msgid "Encryption Algorithm"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:410
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:605
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:683
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:695
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:696
-msgid "Error"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:224
+msgid "Encryption algorithm used between peers."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/controller/easytier.lua:185
-msgid "Error: Program not running! Please start the program and refresh"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:133
+msgid "Enter a CIDR or CIDR->CIDR mapping"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:249
-msgid "Exit Node Addresses"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:120
+msgid "Enter a port or port range"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:250
-msgid ""
-"Exit nodes to forward all traffic through. These are virtual IPv4 addresses. "
-"Priority is determined by the order in the list (--exit-nodes parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:43
+msgid "Enter a port, proto:port, or listener URL"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:94
-msgid ""
-"Export the local network to other peers in the VPN, allowing access to other "
-"devices in the current LAN (-n parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:61
+msgid "Enter a SOCKS5 port or socks5:// URL"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:381
-msgid "Extra Parameters"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:124
+msgid "Enter a valid port or port range"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:715
-msgid ""
-"Failed to connect to RPC server. Please check if the RPC port is set to "
-"15888 in the configuration."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:71
+msgid "Enter an explicit host:port address"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:684
-msgid "Failure"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:112
+msgid "Enter an IPv4 address"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:318
-msgid ""
-"Forward RPC packets from all peer nodes, even if they are not in the relay "
-"network whitelist.<br>This can help peer nodes in non-whitelisted networks "
-"establish P2P connections. (--relay-all-peer-rpc parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:21
+msgid "Enter true, false, or an IPv4 CIDR"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:272
-msgid "Forward Whitelisted Network Traffic"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:31
+msgid "Enter true, false, or an IPv6 CIDR"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:361
-msgid ""
-"Forward a local port to a remote port within the virtual network."
-"<br>Example: udp://0.0.0.0:12345/10.126.126.1:23456 means forwarding local "
-"UDP port 12345 to 10.126.126.1:23456 in the virtual network.<br>Multiple "
-"entries can be specified. (--port-forward parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:208
+msgid "Exit Nodes"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:376
-msgid "Forwarding Rate"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:87
+msgid "Expected NAME=CIDR"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:732
-msgid "From Instance ID"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:95
+msgid "Expected NAME=GROUP"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:594
-msgid "Full Cone"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:51
+msgid "Expected udp://bind_addr/dst_addr or tcp://bind_addr/dst_addr"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:10
-msgid "General Settings"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:79
+msgid "Expected wg://host:port"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:720
-msgid "Get Global Peer Map"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:206
+msgid "Export local subnets to the EasyTier network. Use CIDR->CIDR to remap a subnet."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:642
-msgid "Global"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:75
+msgid "Failed to execute easytier-cli (code %s)."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/root/usr/share/rpcd/acl.d/luci-app-easytier.json:3
-msgid "Grant UCI access for luci-app-easytier"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:349
+msgid "File Log Count"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:164
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:521
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:533
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:347
+msgid "File Log Directory"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:342
+msgid "File Log Level"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:348
+msgid "File Log Size (MB)"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:259
+msgid "Foreign Relay Rate Limit"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:288
+msgid "Forward a local TCP/UDP port to a remote port in the virtual network."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:141
+msgid "General"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:304
+msgid "Group membership in NAME=GROUP format."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:180
 msgid "Hostname"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:60
-msgid ""
-"IP address will be automatically determined and assigned by EasyTier, "
-"starting from 10.0.0.1 by default. Warning: When using DHCP, if an IP "
-"conflict occurs in the network, the IP will be automatically changed. (-d "
-"parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:180
+msgid "Hostname identifying this device in the EasyTier network."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:520
-msgid "IPv4 Address"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:327
+msgid "How often the configured IPv4 addresses are checked."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:154
-msgid ""
-"If this is the Web configuration in the config file, please fill in the same "
-"listening port for firewall allowance."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:242
+msgid "HTTP(S) URL or local JSON file providing DERP map entries."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:345
-msgid ""
-"If true, allow relay kcp packets from foreign network. default is false (not "
-"forward foreign network kcp packets). (--enable-relay-foreign-network-kcp "
-"parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:213
+msgid "Identity and Encryption"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:341
-msgid ""
-"If true, disable relay kcp packets. avoid consuming too many bandwidth. "
-"default is false. (--disable-relay-kcp parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:282
+msgid "Include KCP proxy traffic in UDP FEC."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:412
-msgid "Info"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:283
+msgid "Include QUIC proxy traffic in UDP FEC."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:79
-msgid ""
-"Initial connected peer nodes (-p parameter)<br>Public server status check: "
-"<a href='https://uptime.easytier.cn' target='_blank'>Click here to check</a>"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:194
+msgid "Initial peer nodes to connect to."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:170
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:179
 msgid "Instance Name"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:64
-msgid "Interface IP Address"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:260
+msgid "Instance Receive Rate Limit"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:71
-msgid "Interface IPV6 Address"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:550
-msgid "Interface IPv4"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:551
-msgid "Interface IPv6"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:421
-msgid "Interface Netmask"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:453
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:327
 msgid "Interval Time (minutes)"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:454
-msgid ""
-"Interval time for checking connectivity; how often the specified IPs are "
-"pinged."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:187
+msgid "IPv4 Address"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:606
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:630
-msgid "Invalid Service Name"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:187
+msgid "IPv4 address assigned to this EasyTier node, with prefix length."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:575
-msgid "Labels"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:324
+msgid "IPv4 addresses used for connectivity checks. At least one must be reachable to avoid a restart."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:566
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:626
-msgid "Last Update Time"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:189
+msgid "IPv6 Address"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:523
-msgid "Latency(ms)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:189
+msgid "IPv6 address assigned to this EasyTier node, with prefix length."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:234
-msgid ""
-"Latency-first mode: attempts to forward traffic via the lowest latency path. "
-"By default, the shortest path is used (--latency-first parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:309
+msgid "IPv6 Public Address Auto"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:616
-msgid "List Connector Response"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:310
+msgid "IPv6 Public Address Provider"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:647
-msgid "List Mapped Listener Response"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:311
+msgid "IPv6 Public Prefix"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:120
-msgid "Listen"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:308
+msgid "IPv6 Sharing and DNS"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:538
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:578
-msgid "Listener"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:240
+msgid "IPv6 STUN Servers"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:117
-msgid "Listener Port"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:254
+msgid "Latency First"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:495
-msgid "Loading logs..."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:247
+msgid "Lazy P2P"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:584
-msgid "Local"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:280
+msgid "Linux SO_MARK/fwmark value applied to outbound sockets."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/controller/easytier.lua:54
-msgid "Logs"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:196
+msgid "Listener ports or URLs. A bare port expands to the standard EasyTier listeners."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:657
-msgid "Logs cleared"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:196
+msgid "Listeners"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:524
-msgid "Loss Rate"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:92
+msgid "Loading..."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:182
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:334
+msgid "Local management RPC address used by easytier-cli. Must be an explicit address and port."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:216
+msgid "Local Private Key"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:219
+msgid "Local Public Key"
+msgstr ""
+
+#: luci-app-easytier/root/usr/share/luci/menu.d/luci-app-easytier.json (admin/vpn/easytier/log)
+msgid "Log"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:338
+msgid "Log level written to the OpenWrt system log."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:312
+msgid "Magic DNS"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:333
+msgid "Management and Logging"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:210
+msgid "Manual Routes"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:210
+msgid "Manually assigned IPv4 routes. This disables subnet proxy and WireGuard route propagation."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:311
+msgid "Manually specify the public IPv6 subnet to share."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:199
+msgid "Mapped Listeners"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:349
+msgid "Maximum number of rotated file logs."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:259
+msgid "Maximum relay rate for foreign networks, in bytes per second."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:348
+msgid "Maximum size of a single file log."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:260
+msgid "Maximum total inbound rate for this instance, in bytes per second."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:269
 msgid "MTU"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:183
-msgid ""
-"MTU for the TUN device, default is 1380 when unencrypted, and 1360 when "
-"encrypted"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:269
+msgid "MTU of the TUN device."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:447
-msgid ""
-"Make sure the remote device IPs entered here are correct and reachable; "
-"incorrect entries may cause ping failures and repeated program restarts."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:272
+msgid "Multi-thread"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:267
-msgid ""
-"Manually assign route CIDRs. This disables subnet proxying and WireGuard "
-"routes propagated from peer nodes (--manual-routes parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:179
+msgid "Name identifying this EasyTier instance."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:98
-msgid ""
-"Manually specify the public IP address of this machine, so other nodes can "
-"connect to this node using that address (domain names not supported).<br>For "
-"example: tcp://123.123.123.123:11223, multiple entries can be specified. (--"
-"mapped-listeners parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:183
+msgid "Name used to identify this VPN network."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:437
-msgid "Mapped Listener"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:301
+msgid "Named VPN portal clients in NAME=CIDR format."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:629
-msgid "Max Port"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:234
+msgid "NAT and P2P"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:430
-msgid "Memory"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:248
+msgid "Need P2P"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:680
-msgid "Method Name"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:182
+msgid "Network Identity"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:573
-msgid "Metric Name"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:628
-msgid "Min Port"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:528
-msgid "NAT Type"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:45
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:677
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:183
 msgid "Network Name"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:52
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:184
 msgid "Network Secret"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:53
-msgid ""
-"Network secret used to verify whether this node belongs to the VPN network "
-"(--network-secret parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:257
+msgid "Networks allowed to relay traffic. Supports wildcards and space separated names."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:450
-msgid "New Version"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:198
+msgid "No Listener"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:541
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:555
-msgid "Next Hop Hostname"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:70
+msgid "No output."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:546
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:610
-msgid "Next Hop Hostname Lat First"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:268
+msgid "No TUN"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:540
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:554
-msgid "Next Hop IPv4"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:10
+msgid "Node"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:545
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:609
-msgid "Next Hop IPv4 Lat First"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:542
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:556
-msgid "Next Hop Latency"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:586
-msgid "No PAT"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:258
-msgid "No TUN Mode"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:795
-msgid "No data available"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:600
-msgid "No logs available"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:569
-msgid "Node ID"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:428
-msgid "Node Info"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:713
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:276
 msgid "None"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:224
-msgid "Number of Threads"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:273
+msgid "Number of runtime worker threads."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:118
-msgid ""
-"OFF: Do not listen on any port, only connect to peer nodes (--no-listener "
-"parameter)<br>If used purely as a client (not as a server), you can choose "
-"not to listen on a port"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:691
-msgid "OSPF Route RPC"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:409
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:340
 msgid "Off"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:17
-msgid ""
-"Official Web Console: <a href=\"https://easytier.cn/web\" "
-"target=\"_blank\">https://easytier.cn/web</a><br>Official Configuration File "
-"Generator: <a href=\"https://easytier.cn/web/index.html#/config_generator\" "
-"target=\"_blank\">https://easytier.cn/web/index.html#/config_generator</"
-"a><br>Please note to set the RPC port to 15888"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:214
+msgid "Only allow foreign networks that can be verified as trusted."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:273
-msgid ""
-"Only forward traffic for whitelisted networks. By default, all networks are "
-"allowed"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:246
+msgid "Only communicate with peers that already have a P2P connection."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:277
-msgid ""
-"Only forward traffic for whitelisted networks. Input is a wildcard string, "
-"e.g., '*' (all networks), 'def*' (networks prefixed with 'def')<br>Multiple "
-"networks can be specified. If empty, forwarding is disabled (--relay-network-"
-"whitelist parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:247
+msgid "Only establish P2P when traffic actually needs the peer."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:596
-msgid "P2P"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:230
+msgid "OpenSSL AES-256-GCM"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:293
-msgid "P2P only"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:229
+msgid "OpenSSL AES-GCM"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:544
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:558
-msgid "Path Latency"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:231
+msgid "OpenSSL ChaCha20"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:548
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:612
-msgid "Path Latency Lat First"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:314
+msgid "OpenWrt Integration"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:543
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:557
-msgid "Path Length"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:342
+msgid "Optional file log level. Leave disabled to use system logging only."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:547
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:611
-msgid "Path Length Lat First"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:195
+msgid "Optional public shared node used to discover peers."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:433
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:267
+msgid "Optional TUN interface name."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:239
+msgid "Override the built-in IPv4 UDP STUN server list."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:240
+msgid "Override the built-in IPv6 STUN server list."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:241
+msgid "Override the built-in TCP STUN server list."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:246
+msgid "P2P Only"
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:222
+msgid "Path used to persist the generated credential."
+msgstr ""
+
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:13
 msgid "Peer Center"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:692
-msgid "Peer Center RPC"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:814
-msgid ""
-"Peer Center service not available. This feature requires multiple nodes in "
-"the network."
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:535
-msgid "Peer ID"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:429
-msgid "Peer List"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:78
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:194
 msgid "Peer Nodes"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:660
-msgid "Peer RPC Client RX"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:11
+msgid "Peers"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:661
-msgid "Peer RPC Client TX"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:193
+msgid "Peers and Listeners"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:664
-msgid "Peer RPC Duration"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:323
+msgid "Periodically check remote IPv4 addresses and restart EasyTier core when all checks fail."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:662
-msgid "Peer RPC Server RX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:663
-msgid "Peer RPC Server TX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:360
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:288
 msgid "Port Forwarding"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:585
-msgid "Port Restricted"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:253
+msgid "Prefer Peer Relay"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:103
-msgid "Portal Address Port"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:253
+msgid "Prefer relay through an existing credential peer over advertising a direct path."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:632
-msgid "Portal Name"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:254
+msgid "Prefer the lowest latency path over the shortest path."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:405
-msgid "Program Log"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:214
+msgid "Private Mode"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:607
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:631
-msgid "Protocol Name"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:435
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:15
 msgid "Proxy"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:534
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:539
-msgid "Proxy CIDRs"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:285
+msgid "Proxy and VPN Portal"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:349
-msgid ""
-"Proxy tcp streams with QUIC, improving the latency and throughput on the "
-"network with udp packet loss.<br>All nodes in the virtual network must be "
-"using EasyTier version v2.3.2 or higher for this feature. (--enable-quic-"
-"proxy parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:271
+msgid "Proxy Forward by System"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:97
-msgid "Public Addresses of Specified Listeners"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:199
+msgid "Public addresses of listeners that peers can use to reach this node."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:627
-msgid "Public IP"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:68
+msgid "Random RPC portal is not supported"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:536
-msgid "Public IPv4"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:537
-msgid "Public IPv6"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:153
-msgid "QUIC Port"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:112
-msgid "RPC Access Whitelist"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:104
-msgid ""
-"RPC portal address used for management. 0 means a random port, 12345 means "
-"listening on port 12345 on localhost, 0.0.0.0:12345 means listening on port "
-"12345 on all interfaces.<br>The default is 0; it is recommended to use 15888 "
-"to avoid failure in obtaining status information (-r parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:525
-msgid "RX Traffic"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:422
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:156
 msgid "Refresh"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:488
-msgid "Refresh Version"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:252
+msgid "Relay All Peer RPC"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:1037
-msgid "Refreshing..."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:256
+msgid "Relay and Limits"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:344
-msgid "Relay foreign network kcp"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:261
+msgid "Relay Foreign KCP"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:721
-msgid "Report Peers"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:262
+msgid "Relay Foreign QUIC"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:615
-msgid "Response"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:261
+msgid "Relay KCP packets for foreign networks when acting as a shared node."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:593
-msgid "Restricted"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:257
+msgid "Relay Network Whitelist"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:266
-msgid "Route CIDR"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:252
+msgid "Relay peer RPC packets even for networks outside the relay whitelist."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:522
-msgid "Route Cost"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:262
+msgid "Relay QUIC packets for foreign networks when acting as a shared node."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:430
-msgid "Route Info"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:12
+msgid "Routes"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:646
-msgid "Rules"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:205
+msgid "Routes and Subnets"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:408
-msgid "Running"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:334
+msgid "RPC Portal"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:406
-msgid ""
-"Runtime log is located at /tmp/easytier.log. View it in the log section "
-"above.<br>Levels: Error < Warning < Info < Debug < Trace"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:337
+msgid "RPC Portal Whitelist"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:282
-msgid "SOCKS5 Port"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:184
+msgid "Secret used to verify that this node belongs to the network."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:432
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:687
-msgid "STUN"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:215
+msgid "Secure Mode"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:600
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:622
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:623
-msgid "STUN Info"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:129
+msgid "Select this tab to load data."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:597
-msgid "Server"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:177
+msgid "Service"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:681
-msgid "Service Name"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:316
+msgid "Set traffic permissions between the EasyTier virtual network and LAN/WAN zones."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:433
-msgid "Set traffic permission rules between different network zones"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:274
+msgid "Share one multi-threaded runtime between all instances."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:712
-msgid "Some"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:310
+msgid "Share this node public IPv6 subnet with other peers (Linux only)."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:561
-msgid "Source"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:195
+msgid "Shared Node Address"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:679
-msgid "Source Peer ID"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:274
+msgid "Shared Runtime"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:707
-msgid "Start Auto Refresh"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:280
+msgid "Socket Mark"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:563
-msgid "Start Time"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:286
+msgid "SOCKS5"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:16
-msgid "Startup Method"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:178
+msgid "Start EasyTier automatically when this option is enabled."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:564
-msgid "State"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:438
-msgid "Statistics"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/controller/easytier.lua:52
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:579
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:621
+#: luci-app-easytier/root/usr/share/luci/menu.d/luci-app-easytier.json (admin/vpn/easytier/status)
 msgid "Status"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:704
-msgid "Stop Auto Refresh"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:408
-msgid "Stopped"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:93
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:206
 msgid "Subnet Proxy"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:422
-msgid "Subnet mask for the EasyTier interface (default: 255.0.0.0)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:241
+msgid "TCP STUN Servers"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:682
-msgid "Success"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:290
+msgid "TCP Whitelist"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:592
-msgid "Symmetric"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:362
+msgid "The configuration was not applied:"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:719
-msgid "Sync Route Info"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:273
+msgid "Thread Count"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:602
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:625
-msgid "TCP NAT Type"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:266
+msgid "TUN and Runtime"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:309
-msgid "TCP whitelist"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:267
+msgid "TUN Device Name"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:125
-msgid "TCP/UDP Port"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:239
+msgid "UDP STUN Servers"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:126
-msgid ""
-"TCP/UDP protocol port number: 11010 means TCP/UDP will listen on port 11010."
-"<br>If this is the Web configuration in the config file, please fill in the "
-"same listening port for firewall allowance."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:291
+msgid "UDP Whitelist"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:526
-msgid "TX Traffic"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:119
+msgid "Unavailable"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:65
-msgid ""
-"The IPv4 address of this VPN node. If left empty, this node will only "
-"forward packets and will not create a TUN device. (-i parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:363
+msgid "Unknown error"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:25
-msgid ""
-"The configuration file is located at /etc/easytier/config.toml<br>The "
-"command-line startup parameters and the parameters in this configuration "
-"file are not synchronized<br>Make sure to specify the TUN interface name and "
-"port to enable automatic firewall allowance"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:272
+msgid "Use a multi-threaded runtime for each instance."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:189
-msgid ""
-"The default protocol used when connecting to peer nodes (--default-protocol "
-"parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:271
+msgid "Use kernel forwarding for subnet proxy traffic and disable built-in NAT."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:165
-msgid "The hostname used to identify this device (--hostname parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:270
+msgid "Use smoltcp"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:46
-msgid ""
-"The network name used to identify this VPN network (--network-name parameter)"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:270
+msgid "Use the smoltcp userspace TCP/IP stack for subnet and KCP proxy."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:685
-msgid "Timeout"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:733
-msgid "To Instance ID"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:414
-msgid "Trace"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:674
-msgid "Traffic Bytes Forwarded"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:665
-msgid "Traffic Bytes RX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:667
-msgid "Traffic Bytes Self RX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:668
-msgid "Traffic Bytes Self TX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:666
-msgid "Traffic Bytes TX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:724
-msgid "Traffic Control Bytes RX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:726
-msgid "Traffic Control Bytes RX By Instance"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:725
-msgid "Traffic Control Bytes TX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:727
-msgid "Traffic Control Bytes TX By Instance"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:728
-msgid "Traffic Control Packets RX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:730
-msgid "Traffic Control Packets RX By Instance"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:729
-msgid "Traffic Control Packets TX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:731
-msgid "Traffic Control Packets TX By Instance"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:673
-msgid "Traffic Packets Forwarded"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:669
-msgid "Traffic Packets RX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:671
-msgid "Traffic Packets Self RX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:672
-msgid "Traffic Packets Self TX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:670
-msgid "Traffic Packets TX"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:565
-msgid "Transport Type"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:527
-msgid "Tunnel Protocol"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:601
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:624
-msgid "UDP NAT Type"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:549
-msgid "UDP Stun Type"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:301
-msgid "UDP whitelist"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:619
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:620
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:701
-msgid "URL"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:588
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:447
-msgid "Unknown"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:437
-msgid "Uptime"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:254
-msgid "Use Userspace TCP/IP Stack"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:263
-msgid ""
-"Use system kernel to forward subnet proxy packets, disabling built-in NAT (--"
-"proxy-forward-by-system parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:171
-msgid ""
-"Used to identify the VPN node instance on the same machine. (-m parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:434
-msgid "VPN Portal"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:175
-msgid "VPN Portal URL"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:574
-msgid "Value"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:529
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_status.htm:445
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:123
 msgid "Version"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:532
-msgid "Virtual IP"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:208
+msgid "Virtual IPv4 addresses of exit nodes, in priority order."
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:197
-msgid "Virtual Network Interface Name"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:296
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/status.js:14
+msgid "VPN Portal"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:146
-msgid "WG Port"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:304
+msgid "VPN Portal Client Groups"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:132
-msgid "WS Port"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:301
+msgid "VPN Portal Clients"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:133
-msgid ""
-"WS protocol port number: 11011 means WS will listen on port 11011.<br>If "
-"this is the Web configuration in the config file, please fill in the same "
-"listening port for firewall allowance."
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:298
+msgid "VPN Portal Private Key"
 msgstr ""
 
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:139
-msgid "WSS Port"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:140
-msgid ""
-"WSS protocol port number: 11012 means WSS will listen on port 11012.<br>If "
-"this is the Web configuration in the config file, please fill in the same "
-"listening port for firewall allowance."
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:411
-msgid "Warning"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:356
-msgid ""
-"When a node with QUIC proxy enabled accesses this node, the original tcp "
-"connection is preserved."
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:372
-msgid ""
-"When enabled, nodes with a different network name and password are not "
-"allowed to handshake or relay via this node. (--private-mode parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:276
-msgid "Whitelisted Networks"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:633
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:637
-msgid "WireGuard"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:147
-msgid ""
-"WireGuard protocol port number: 11011 means WG will listen on port 11011."
-"<br>If this is the Web configuration in the config file, please fill in the "
-"same listening port for firewall allowance."
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:367
-msgid ""
-"With Magic DNS, you can access other nodes using domain names, e.g., "
-"<hostname>.et.net. Magic DNS will modify your system DNS settings, please "
-"enable with caution. (--accept-dns parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:214
-msgid "aes-256-gcm"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:213
-msgid "aes-gcm"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:704
-msgid "cannot_be_a_base"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:212
-msgid "chacha20"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_log.htm:470
-msgid "core log"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:190
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:241
-msgid "default"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:209
-msgid ""
-"encryption algorithm to use, supported: xor, chacha20, aes-gcm, aes-256-gcm, "
-"openssl-aes-gcm, openssl-chacha20, openssl-aes-256-gcm. default (aes-gcm) (--"
-"encryption-algorithm parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:700
-msgid "failed to connect to server"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:699
-msgid "failed to get peer center client"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:698
-msgid "failed to get peer manager client"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:711
-msgid "fragment"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:707
-msgid "host"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:314
-msgid ""
-"if true, disable udp nat hole punching for symmetric nat (NAT4), which is "
-"based on birthday attack and may be blocked by ISP. (--disable-sym-hole-"
-"punching parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:72
-msgid ""
-"ipv6 address of this vpn node, can be used together with ipv4 for dual-stack "
-"operation(--ipv6 parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:653
-msgid "no running instances found"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:294
-msgid ""
-"only communicate with peers that already establish p2p connection. (--p2p-"
-"only parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:217
-msgid "openssl-aes-256-gcm"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:215
-msgid "openssl-aes-gcm"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:216
-msgid "openssl-chacha20"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:706
-msgid "password"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:709
-msgid "path"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:708
-msgid "port"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:710
-msgid "query"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:113
-msgid ""
-"rpc portal whitelist, only allow these addresses to access rpc portal (--rpc-"
-"portal-whitelist parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:703
-msgid "scheme"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:310
-msgid ""
-"tcp port whitelist. Supports single ports (53) and ranges (5000-6000). (--"
-"tcp-whitelist parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:377
-msgid ""
-"the maximum bps limit for foreign network relay, default is no limit. unit: "
-"BPS (bytes per second). (--foreign-relay-bps-limit parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:225
-msgid ""
-"the number of threads to use, default is 2, only effective when multi-thread "
-"is enabled, must be greater than 2 (--multi-thread-count parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:302
-msgid ""
-"udp port whitelist. Supports single ports (53) and ranges (5000-6000). (--"
-"udp-whitelist parameter)"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/view/easytier/easytier_cli.htm:705
-msgid "username"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:211
-msgid "xor"
-msgstr ""
-
-#: ../../../luci-app-easytier/luci-app-easytier/luasrc/model/cbi/easytier.lua:242
-msgid "zstd"
+#: luci-app-easytier/htdocs/luci-static/resources/view/easytier/config.js:296
+msgid "WireGuard VPN portal listener URL."
 msgstr ""

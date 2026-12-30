@@ -1,9 +1,6 @@
 'use strict';
 
 'require view';
+'require tools.views as views';
 
-return view.extend({
-	render: function() {
-		return E('h2', {}, _('EasyTier Log'));
-	}
-});
+return views.LogreadBox('easytier', _('EasyTier Log'));
